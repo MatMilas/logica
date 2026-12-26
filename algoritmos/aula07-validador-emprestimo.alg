@@ -1,55 +1,78 @@
 // Simulador de aprovacao de emprestimo
 // Regra: salario a partir de 1500 e parcela de ate 30% do salario
-// Pendente: tratar parcelas igual a zero
 
 algoritmo "emprestimo"
 
 var
-   Nome : Caractere
-   Salario, Salario_porcentagem, Valor_parcela, Valor_total : Real
-   Parcelas : Inteiro
+   nome : Caractere
+   salario, salario_porcentagem, valor_parcela, valor_total : Real
+   parcelas : Inteiro
 inicio
       Escreval ("--------------------------------------------------------")
       Escreval ("SIMULADOR DE APROVAÇÃO DE EMPRÉSTIMOS")
       Escreval ("--------------------------------------------------------")
       Escreval (" ")
       Escreva ("PARA INICIARMOS INFORME O SEU NOME: ")
-      Leia (Nome)
+      Leia (nome)
       Escreval (" ")
       
       Escreval ("--------------------------------------------------------")
       Escreval (" ")
       Escreva ("INFORME O VALOR DO SEU SALÁRIO LÍQUIDO ATUAL: ")
-      Leia (Salario)
+      Leia (salario)
       Escreval (" ")
       Escreval ("--------------------------------------------------------")
       
       Escreval (" ")
-      Escreva ("DIGITE O VALOR DO EMPRÉSTIMO DESEJADO: ")
-      Leia (Valor_total)
+      Escreva ("DIGITE O VALOR DO EMPRÉSTIMO DESEJADO (MINIMO 1): ")
+      Leia (valor_total)
       Escreval (" ")
       Escreval ("--------------------------------------------------------")
       
       Escreval (" ")
       Escreva ("INFORME AGORA O NÚMERO DE PARCELAS DESEJADAS: ")
-      Leia (Parcelas)
+      Leia (parcelas)
       Escreval (" ")
       
-      Valor_parcela <- (Valor_total)/(Parcelas)
-      Salario_porcentagem <- (((Salario*30)/100))
-      
-      Se ((Salario>=1500) e (Valor_parcela<=Salario_porcentagem)) e (Valor_total>0) e (Parcelas>0) entao
-         Escreval ("  ")
+      Se (valor_total<=0) entao
+         Escreval (" ")
          Escreval ("--------------------------STATUS------------------------")
          Escreval (" ")
-         Escreva ("EXCELENTE NOTÍCIA ", Nome, ", SEU EMPRÉSTIMO FOI APROVADO!")
+         Escreva ("VALOR DO EMPRESTIMO INVALIDO, POR FAVOR DIGITE UM VALOR MAIOR QUE 0.")
          Escreval (" ")
       Senao
-         Escreval ("  ")
-         Escreval ("--------------------------STATUS------------------------")
-         Escreval (" ")
-         Escreval (Nome, " INFELIZMENTE SEU EMPRÉSTIMO NÃO FOI APROVADO POR CONTA DO SALÁRIO BAIXO, ")
-         Escreval ("PARCELA ACIMA DO LIMITE OU NÚMERO INVÁLIDO DE PARCELAS.")
-         Escreval (" ")
+	        Se (parcelas<=0) entao
+              Escreval (" ")
+              Escreval ("--------------------------STATUS------------------------")
+              Escreval (" ")
+              Escreva ("NUMERO DE PARCELAS INVALIDAS POR FAVOR DIGITE UM NUMERO INTEIRO SENDO 1 OU MAIS.")
+              Escreval (" ")
+           Senao
+		          Se (salario<1500) entao
+         		    Escreval (" ")
+		             Escreval ("--------------------------STATUS------------------------")
+         		    Escreval (" ")
+         		    Escreva (Nome, " SALARIO ABAIXO DO MINIMO NECESSARIO (1500), SEU EMPRÉSTIMO FOI REPROVADO.")
+         		    Escreval (" ")	
+		           Senao
+		           
+		                valor_parcela <- (valor_total)/(parcelas)
+                      salario_porcentagem <- (((salario*30)/100))
+		           
+			             Se (valor_parcela>salario_porcentagem) entao
+              			    Escreval (" ")
+            			    Escreval ("--------------------------STATUS------------------------")
+              			    Escreval (" ")
+              			    Escreva (Nome, " O VALOR DA PARCELA ULTRAPASSA 30% DO SEU SALARIO, SEU EMPRÉSTIMO FOI REPROVADO.")
+              			    Escreval (" ")
+            			 Senao
+            			      Escreval ("  ")
+                           Escreval ("--------------------------STATUS------------------------")
+                           Escreval (" ")
+                           Escreva ("EXCELENTE NOTÍCIA ", Nome, ", SEU EMPRÉSTIMO FOI APROVADO!")
+                           Escreval (" ")
+                      FimSe
+                 FimSe
+            FimSe
       FimSe
 fimalgoritmo
