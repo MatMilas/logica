@@ -7,7 +7,7 @@ Sou técnico em Desenvolvimento de Sistemas e estudante de Engenharia de Softwar
 
 ## Como o repositório está organizado
 - `algoritmos/`: exercícios em Algoritmos (VisuAlg).
-- `notas/`: anotações curtas sobre o que aprendi em cada aula.
+- `notas/`: anotações curtas.
 
 ## Regra do repositório
 Só entra aqui o que eu escrevi e consigo explicar linha por linha.
